@@ -1,0 +1,45 @@
+services:
+
+  postgres:
+    image: 'postgres:latest'
+    container_name: postgres-subaru
+    build:
+      context: ./postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=bus
+    
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  
+  back:
+    image: subaru/back:latest
+    container_name: back
+    build:
+      context: ./back
+
+    ports:
+      - "6789:6789"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/bus
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
+    depends_on:
+      - postgres
+
+  front:
+    image: subaru/front:latest
+    container_name: front
+    build:
+      context: ./front
+    ports:
+      - "9876:9876"
+    depends_on:
+      - postgres
+
+volumes:
+  pg-data:
