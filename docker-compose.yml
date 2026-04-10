@@ -10,7 +10,7 @@ services:
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=1234
-      - POSTGRES_DB=bus
+      - POSTGRES_DB=remedio
     
     volumes:
       - pg-data:/var/lib/postgresql/data
@@ -25,7 +25,7 @@ services:
     ports:
       - "6789:6789"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/bus
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/remedio
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=1234
     depends_on:
