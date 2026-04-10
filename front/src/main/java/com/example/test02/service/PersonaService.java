@@ -13,7 +13,7 @@ import com.example.test02.interfaces.IPersonaService;
 public class PersonaService implements IPersonaService {
 
     RestTemplate restTemplate = new RestTemplate();
-    private static final String BASE_URL = "http://backend:9991/api/v1/entities/personas";
+    private static final String BASE_URL = "http://back:6789/api/v1/entities/personas";
 
     @Override
     public List<PersonaEntity> findAll() {
